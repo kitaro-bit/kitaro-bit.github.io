@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>器械出し看護師ロボットの研究｜腹腔鏡手術の器械交換を支える技術 | 吉光喜太郎</title>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="theme-color" content="#1c3177"/>
+<meta name="description" content="吉光喜太郎が研究する器械出し看護師ロボット（SNR）。腹腔鏡手術での器械交換を支える第3世代の仕組み、術者役の視線を調べた実験結果、関連論文を紹介します。"/>
+<meta property="og:title" content="器械出し看護師ロボットの研究｜腹腔鏡手術の器械交換を支える技術 | 吉光喜太郎"/>
+<meta property="og:description" content="吉光喜太郎が研究する器械出し看護師ロボット（SNR）。腹腔鏡手術での器械交換を支える第3世代の仕組み、術者役の視線を調べた実験結果、関連論文を紹介します。"/>
+<meta property="og:type" content="article"/>
+<meta property="og:locale" content="ja_JP"/>
+<link rel="canonical" href="https://kitaro-bit.github.io/research/scrub-nurse-robot/"/>
+<link rel="alternate" hreflang="ja" href="https://kitaro-bit.github.io/research/scrub-nurse-robot/"/>
+<link rel="alternate" hreflang="en" href="https://kitaro-bit.github.io/en/research/scrub-nurse-robot/"/>
+<link rel="alternate" hreflang="x-default" href="https://kitaro-bit.github.io/research/scrub-nurse-robot/"/>
+<meta property="og:url" content="https://kitaro-bit.github.io/research/scrub-nurse-robot/"/>
+<meta property="og:image" content="https://kitaro-bit.github.io/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://kitaro-bit.github.io/og.png"/>
+<link rel="icon" href="../../favicon.svg"/>
+<link rel="stylesheet" href="../../style.css?v=29"/>
+<link rel="stylesheet" href="../../snr.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "器械出し看護師ロボット", "description": "吉光喜太郎が研究する器械出し看護師ロボット（SNR）。腹腔鏡手術での器械交換を支える第3世代の仕組み、術者役の視線を調べた実験結果、関連論文を紹介します。", "inLanguage": "ja", "author": {"@type": "Person", "name": "吉光喜太郎", "url": "https://kitaro-bit.github.io/", "@id": "https://kitaro-bit.github.io/#person"}, "citation": ["https://doi.org/10.1007/s11548-025-03433-x", "https://doi.org/10.3390/bioengineering13111335"], "url": "https://kitaro-bit.github.io/research/scrub-nurse-robot/", "mainEntityOfPage": "https://kitaro-bit.github.io/research/scrub-nurse-robot/", "image": "https://kitaro-bit.github.io/snr-system.svg"}</script>
+<script defer src="../../snr.js"></script>
+</head>
+<body class="snr">
+<a class="skip" href="#main">本文へ移動</a><header class="site-header"><a class="brand" href="../../">KY<span>Kitaro YOSHIMITSU, Ph.D.</span></a><nav aria-label="メインナビゲーション"><a href="../../#latest">新着</a><a href="../../#research">研究</a><a href="../../#career">経歴</a><a href="../../#publications">論文</a><a href="../../#connect">つながる</a></nav><a class="language" href="../../en/research/scrub-nurse-robot/" hreflang="en" lang="en">EN <span aria-hidden="true">↗</span></a></header>
+<main id="main">
+  <nav class="snr-crumb" aria-label="パンくず"><a href="../../">吉光喜太郎</a><i>/</i><a href="../../#research">研究テーマ</a><i>/</i><span>Medical Robotics</span></nav>
+  <section class="snr-lead" aria-labelledby="topic">
+    <div class="snr-copy">
+      <p class="snr-kicker">SCRUB NURSE ROBOT <span>/</span> SNR</p>
+      <h1 id="topic">器械出し看護師ロボット</h1>
+      <p class="snr-question">モニターから目を離さずに、<br/>次の器械を受け取れるか。</p>
+      <p class="snr-intro">腹腔鏡手術で器械を持ち替えるとき、術者は手元の小さな挿入口に器械の先端を合わせます。私たちは、器械出し看護師と術者の連携を支えるため、この位置合わせをロボットに任せる方法を研究しています。</p>
+      <div class="snr-jumps"><a class="button" href="#mechanism">器械交換の仕組み <span aria-hidden="true">↓</span></a><a href="#findings">実験結果を見る <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="snr-system">
+      <div class="snr-machine">
+        <img src="../../snr-system.svg" width="640" height="500" alt="回転式の器械ホルダーからアームが器械を取り出し、先端を挿入口へ運ぶ様子"/>
+        <svg aria-hidden="true" viewBox="0 0 640 500" stroke="#90cdf7" stroke-width="1.25" fill="none"><path d="M112 70H165L186 115M327 85H379L408 138M568 292H525L478 280M540 412H494L445 367"/>
+        <g fill="#affbff" stroke="#17386b" stroke-width="2"><circle cx="186" cy="115" r="5"/><circle cx="408" cy="138" r="5"/><circle cx="478" cy="280" r="5"/></g></svg>
+        <span class="tag-a">器械ホルダー</span><span class="tag-b">ロボットアーム</span><span class="tag-c">手術器械</span><span class="tag-d">挿入口</span>
+        <i class="snr-pulse" aria-hidden="true"></i>
+      </div>
+      <figcaption>第3世代 器械出し看護師ロボットの模式図</figcaption>
+    </figure>
+  </section>
+  <section class="snr-block" id="mechanism">
+    <p class="snr-kicker">01 <span>/</span> MECHANISM</p>
+    <h2><span>ロボットが担うのは、</span><span>先端を入れるまで。</span></h2>
+    <div class="snr-mech">
+      <div class="snr-demo" data-frame="1" id="cutaway">
+        <div class="snr-demo-top"><span>挿入口の拡大模式図</span><span aria-hidden="true" class="snr-count">01 / 03</span></div>
+        <svg class="port-drawing" aria-hidden="true" viewBox="0 0 480 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="tube"><stop stop-color="#182e59"/><stop offset=".35" stop-color="#476da4"/><stop offset=".95" stop-color="#0f2358"/></linearGradient>
+    <linearGradient id="tip"><stop stop-color="#188edb"/><stop offset=".45" stop-color="#ecffff"/><stop offset="1" stop-color="#4ce3ff"/></linearGradient>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#6595d6" opacity=".62"/></pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path fill="#7fe9ff" d="M0 0L6 3 0 6Z"/></marker>
+  </defs>
+  <g stroke="#5489da" stroke-opacity=".42">
+    <path d="M30 124H450M240 8V227" stroke-dasharray="2 7"/>
+    <ellipse cx="240" cy="124" rx="158" ry="24" stroke-dasharray="3 5"/>
+    <path d="M47 25h18m-9-9v18M418 25h18m-9-9v18M47 211h18m-9-9v18M418 211h18m-9-9v18"/>
+  </g>
+  <g stroke="#87b7fc" stroke-width="1.6">
+    <path d="M153 128V163Q240 197 327 163V128Z" fill="url(#tube)"/>
+    <ellipse cx="240" cy="127" rx="87" ry="15" fill="#325597"/>
+    <ellipse cx="240" cy="127" rx="42" ry="8.5" fill="#071631" stroke="#93dcfb"/>
+    <path d="M205 127V222H275V127" fill="#08162f" stroke="none"/>
+    <path d="M185 168V222H205V127M295 168V222H275V127" fill="#244476"/>
+    <path d="M185 170V222H205V128M295 170V222H275V128" fill="url(#hatch)"/>
+    <path d="M205 127V222M275 127V222" stroke="#a9d5ff"/>
+    <path d="M153 146H132V130H153M327 146H348V130H327" fill="url(#tube)"/>
+    <path d="M135 135H147M333 135H345" stroke="#6af4ff" stroke-width="3.6"/>
+  </g>
+  <g class="previous-tool" stroke="#b0ccf4" stroke-width="1.3">
+    <rect x="225" y="-180" width="30" height="241" fill="url(#tube)"/>
+    <path d="M225 60 233 85H247L255 60Z" fill="url(#tube)"/>
+    <path d="M240 62V84M225 51H255M230 0V45"/>
+  </g>
+  <g class="following-tool" stroke="#72dbff" stroke-width="1.6">
+    <rect x="225" y="-245" width="30" height="365" fill="url(#tip)"/>
+    <path d="M225 120V128L233 149H247L255 128V120Z" fill="url(#tip)"/>
+    <path d="M240 120V149M225 110H255M225 103H255" stroke="#1966a5"/>
+    <circle cx="240" cy="126" r="3" fill="#112969"/>
+  </g>
+  <g class="phase-one" stroke="#76edff" stroke-width="2.4">
+    <path d="M143 135H337" stroke-dasharray="6 6"/><path d="M288 86V23" marker-end="url(#arrow)"/>
+    <circle cx="143" cy="135" r="14" opacity=".5"/><circle cx="337" cy="135" r="14" opacity=".5"/>
+  </g>
+  <g class="phase-two" stroke="#76edff" stroke-width="2.4">
+    <path d="M288 23V93" marker-end="url(#arrow)"/>
+    <ellipse cx="240" cy="147" rx="24" ry="13" stroke-dasharray="3 4"/>
+  </g>
+  <g class="phase-three" stroke="#76edff" stroke-width="2.4">
+    <path d="M288 14V92M192 14V92" marker-end="url(#arrow)"/>
+    <path d="M240 150V196" stroke="#0d5290" stroke-dasharray="4 5"/>
+  </g>
+</svg>
+
+        <div class="snr-demo-bottom">
+          <span class="snr-action" role="status">器械の抜き取りを検知</span>
+          <button class="snr-play" type="button" hidden><span aria-hidden="true">▶</span> 再生</button>
+        </div>
+      </div>
+      <div class="snr-steps" role="group" aria-label="図で見る器械交換の3段階"><button type="button" class="snr-step" aria-pressed="true" aria-controls="cutaway" data-frame="1"><span class="step-index">01</span><span><strong>器械の抜き取りを検知</strong><span>術者が使い終えた器械を抜くと、挿入口の赤外線センサーがその動作を捉えます。</span></span></button><button type="button" class="snr-step" aria-pressed="false" aria-controls="cutaway" data-frame="2"><span class="step-index">02</span><span><strong>ロボットが先端だけを挿入</strong><span>アームが次の器械を運び、筒状のトロカールカニューレに先端だけを差し込みます。実験で用いた挿入口の直径は5 mmです。</span></span></button><button type="button" class="snr-step" aria-pressed="false" aria-controls="cutaway" data-frame="3"><span class="step-index">03</span><span><strong>術者が引き継ぐ</strong><span>合図の音を聞いた術者が器械を握り、自分の手でさらに奥へ進めます。</span></span></button></div>
+    </div>
+  </section>
+  <section class="snr-block" id="findings">
+    <p class="snr-kicker">02 <span>/</span> LABORATORY STUDY</p>
+    <h2><span>器械交換のとき、</span><span>視線はどう動いたか。</span></h2>
+    <div class="snr-results">
+      <div>
+        <p>第3世代ロボットを使った模擬手術の映像を分析しました。器械を挿入する際に、術者役の参加者がモニターから目を離して挿入口を見た時間を測りました。</p>
+        <div class="snr-value">0.41<small>秒</small></div>
+        <p class="snr-result-label">モニターから目を離した時間の平均（138試行）</p>
+      </div>
+      <figure class="snr-data">
+        <div class="snr-ratio">92 <span>/ 138 回</span></div>
+        <figcaption>モニターから目を離さずに器械を挿入</figcaption>
+        <svg role="img" aria-label="138回のうち、モニターから目を離さなかった試行が92回、目を離した試行が46回。" viewBox="0 0 366 94"><circle cx="7" cy="7" r="4.8" fill="#77deff"/><circle cx="23" cy="7" r="4.8" fill="#77deff"/><circle cx="39" cy="7" r="4.8" fill="#77deff"/><circle cx="55" cy="7" r="4.8" fill="#77deff"/><circle cx="71" cy="7" r="4.8" fill="#77deff"/><circle cx="87" cy="7" r="4.8" fill="#77deff"/><circle cx="103" cy="7" r="4.8" fill="#77deff"/><circle cx="119" cy="7" r="4.8" fill="#77deff"/><circle cx="135" cy="7" r="4.8" fill="#77deff"/><circle cx="151" cy="7" r="4.8" fill="#77deff"/><circle cx="167" cy="7" r="4.8" fill="#77deff"/><circle cx="183" cy="7" r="4.8" fill="#77deff"/><circle cx="199" cy="7" r="4.8" fill="#77deff"/><circle cx="215" cy="7" r="4.8" fill="#77deff"/><circle cx="231" cy="7" r="4.8" fill="#77deff"/><circle cx="247" cy="7" r="4.8" fill="#77deff"/><circle cx="263" cy="7" r="4.8" fill="#77deff"/><circle cx="279" cy="7" r="4.8" fill="#77deff"/><circle cx="295" cy="7" r="4.8" fill="#77deff"/><circle cx="311" cy="7" r="4.8" fill="#77deff"/><circle cx="327" cy="7" r="4.8" fill="#77deff"/><circle cx="343" cy="7" r="4.8" fill="#77deff"/><circle cx="359" cy="7" r="4.8" fill="#77deff"/><circle cx="7" cy="23" r="4.8" fill="#77deff"/><circle cx="23" cy="23" r="4.8" fill="#77deff"/><circle cx="39" cy="23" r="4.8" fill="#77deff"/><circle cx="55" cy="23" r="4.8" fill="#77deff"/><circle cx="71" cy="23" r="4.8" fill="#77deff"/><circle cx="87" cy="23" r="4.8" fill="#77deff"/><circle cx="103" cy="23" r="4.8" fill="#77deff"/><circle cx="119" cy="23" r="4.8" fill="#77deff"/><circle cx="135" cy="23" r="4.8" fill="#77deff"/><circle cx="151" cy="23" r="4.8" fill="#77deff"/><circle cx="167" cy="23" r="4.8" fill="#77deff"/><circle cx="183" cy="23" r="4.8" fill="#77deff"/><circle cx="199" cy="23" r="4.8" fill="#77deff"/><circle cx="215" cy="23" r="4.8" fill="#77deff"/><circle cx="231" cy="23" r="4.8" fill="#77deff"/><circle cx="247" cy="23" r="4.8" fill="#77deff"/><circle cx="263" cy="23" r="4.8" fill="#77deff"/><circle cx="279" cy="23" r="4.8" fill="#77deff"/><circle cx="295" cy="23" r="4.8" fill="#77deff"/><circle cx="311" cy="23" r="4.8" fill="#77deff"/><circle cx="327" cy="23" r="4.8" fill="#77deff"/><circle cx="343" cy="23" r="4.8" fill="#77deff"/><circle cx="359" cy="23" r="4.8" fill="#77deff"/><circle cx="7" cy="39" r="4.8" fill="#77deff"/><circle cx="23" cy="39" r="4.8" fill="#77deff"/><circle cx="39" cy="39" r="4.8" fill="#77deff"/><circle cx="55" cy="39" r="4.8" fill="#77deff"/><circle cx="71" cy="39" r="4.8" fill="#77deff"/><circle cx="87" cy="39" r="4.8" fill="#77deff"/><circle cx="103" cy="39" r="4.8" fill="#77deff"/><circle cx="119" cy="39" r="4.8" fill="#77deff"/><circle cx="135" cy="39" r="4.8" fill="#77deff"/><circle cx="151" cy="39" r="4.8" fill="#77deff"/><circle cx="167" cy="39" r="4.8" fill="#77deff"/><circle cx="183" cy="39" r="4.8" fill="#77deff"/><circle cx="199" cy="39" r="4.8" fill="#77deff"/><circle cx="215" cy="39" r="4.8" fill="#77deff"/><circle cx="231" cy="39" r="4.8" fill="#77deff"/><circle cx="247" cy="39" r="4.8" fill="#77deff"/><circle cx="263" cy="39" r="4.8" fill="#77deff"/><circle cx="279" cy="39" r="4.8" fill="#77deff"/><circle cx="295" cy="39" r="4.8" fill="#77deff"/><circle cx="311" cy="39" r="4.8" fill="#77deff"/><circle cx="327" cy="39" r="4.8" fill="#77deff"/><circle cx="343" cy="39" r="4.8" fill="#77deff"/><circle cx="359" cy="39" r="4.8" fill="#77deff"/><circle cx="7" cy="55" r="4.8" fill="#77deff"/><circle cx="23" cy="55" r="4.8" fill="#77deff"/><circle cx="39" cy="55" r="4.8" fill="#77deff"/><circle cx="55" cy="55" r="4.8" fill="#77deff"/><circle cx="71" cy="55" r="4.8" fill="#77deff"/><circle cx="87" cy="55" r="4.8" fill="#77deff"/><circle cx="103" cy="55" r="4.8" fill="#77deff"/><circle cx="119" cy="55" r="4.8" fill="#77deff"/><circle cx="135" cy="55" r="4.8" fill="#77deff"/><circle cx="151" cy="55" r="4.8" fill="#77deff"/><circle cx="167" cy="55" r="4.8" fill="#77deff"/><circle cx="183" cy="55" r="4.8" fill="#77deff"/><circle cx="199" cy="55" r="4.8" fill="#77deff"/><circle cx="215" cy="55" r="4.8" fill="#77deff"/><circle cx="231" cy="55" r="4.8" fill="#77deff"/><circle cx="247" cy="55" r="4.8" fill="#77deff"/><circle cx="263" cy="55" r="4.8" fill="#77deff"/><circle cx="279" cy="55" r="4.8" fill="#77deff"/><circle cx="295" cy="55" r="4.8" fill="#77deff"/><circle cx="311" cy="55" r="4.8" fill="#77deff"/><circle cx="327" cy="55" r="4.8" fill="#77deff"/><circle cx="343" cy="55" r="4.8" fill="#77deff"/><circle cx="359" cy="55" r="4.8" fill="#77deff"/><circle cx="7" cy="71" r="4.8" fill="#3d527d"/><circle cx="23" cy="71" r="4.8" fill="#3d527d"/><circle cx="39" cy="71" r="4.8" fill="#3d527d"/><circle cx="55" cy="71" r="4.8" fill="#3d527d"/><circle cx="71" cy="71" r="4.8" fill="#3d527d"/><circle cx="87" cy="71" r="4.8" fill="#3d527d"/><circle cx="103" cy="71" r="4.8" fill="#3d527d"/><circle cx="119" cy="71" r="4.8" fill="#3d527d"/><circle cx="135" cy="71" r="4.8" fill="#3d527d"/><circle cx="151" cy="71" r="4.8" fill="#3d527d"/><circle cx="167" cy="71" r="4.8" fill="#3d527d"/><circle cx="183" cy="71" r="4.8" fill="#3d527d"/><circle cx="199" cy="71" r="4.8" fill="#3d527d"/><circle cx="215" cy="71" r="4.8" fill="#3d527d"/><circle cx="231" cy="71" r="4.8" fill="#3d527d"/><circle cx="247" cy="71" r="4.8" fill="#3d527d"/><circle cx="263" cy="71" r="4.8" fill="#3d527d"/><circle cx="279" cy="71" r="4.8" fill="#3d527d"/><circle cx="295" cy="71" r="4.8" fill="#3d527d"/><circle cx="311" cy="71" r="4.8" fill="#3d527d"/><circle cx="327" cy="71" r="4.8" fill="#3d527d"/><circle cx="343" cy="71" r="4.8" fill="#3d527d"/><circle cx="359" cy="71" r="4.8" fill="#3d527d"/><circle cx="7" cy="87" r="4.8" fill="#3d527d"/><circle cx="23" cy="87" r="4.8" fill="#3d527d"/><circle cx="39" cy="87" r="4.8" fill="#3d527d"/><circle cx="55" cy="87" r="4.8" fill="#3d527d"/><circle cx="71" cy="87" r="4.8" fill="#3d527d"/><circle cx="87" cy="87" r="4.8" fill="#3d527d"/><circle cx="103" cy="87" r="4.8" fill="#3d527d"/><circle cx="119" cy="87" r="4.8" fill="#3d527d"/><circle cx="135" cy="87" r="4.8" fill="#3d527d"/><circle cx="151" cy="87" r="4.8" fill="#3d527d"/><circle cx="167" cy="87" r="4.8" fill="#3d527d"/><circle cx="183" cy="87" r="4.8" fill="#3d527d"/><circle cx="199" cy="87" r="4.8" fill="#3d527d"/><circle cx="215" cy="87" r="4.8" fill="#3d527d"/><circle cx="231" cy="87" r="4.8" fill="#3d527d"/><circle cx="247" cy="87" r="4.8" fill="#3d527d"/><circle cx="263" cy="87" r="4.8" fill="#3d527d"/><circle cx="279" cy="87" r="4.8" fill="#3d527d"/><circle cx="295" cy="87" r="4.8" fill="#3d527d"/><circle cx="311" cy="87" r="4.8" fill="#3d527d"/><circle cx="327" cy="87" r="4.8" fill="#3d527d"/><circle cx="343" cy="87" r="4.8" fill="#3d527d"/><circle cx="359" cy="87" r="4.8" fill="#3d527d"/></svg>
+        <div class="snr-legend"><span>目を離さなかった 92</span><span>目を離した 46</span></div>
+      </figure>
+    </div>
+    <details class="snr-note"><summary>位置合わせの時間と比較条件</summary>
+      <p>器械の先端を挿入口に合わせるまでの平均時間は、第3世代で2.03秒（20試行）、第2世代で3.06秒（175試行）でした。実際の手術で熟練した術者と看護師が行った場合は1.33秒（127試行）でした。</p>
+      <p>第3世代ではセンサーが器械の抜き取りを検知してから先端の挿入を検知するまでを測定しました。人同士では術者が器械を受け取ってから先端を合わせるまでを測定しています。参加者や環境、計測の起点が異なるため、単純な速度比較はできません。</p>
+    </details>
+    <p class="snr-caveat">ロボットの評価は実験室で行いました。臨床での手術時間の短縮や看護師の負担軽減は、今後検証すべき課題です。</p>
+    <a class="snr-inside" href="#paper-1">出典　吉光ほか（2025）表2・3<svg aria-hidden="true" viewBox="0 0 28 24" width="25" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12H25M16 3l9 9-9 9"/></svg></a>
+  </section>
+  <section class="snr-block" id="papers">
+    <p class="snr-kicker">03 <span>/</span> PUBLICATIONS</p>
+    <h2>関連論文</h2>
+<article class="snr-ref" id="paper-1">
+  <figure><a class="paper-preview" aria-label="Enhancing surgical efficiency with an automated scrub nurse robot: a focus on automatic instrument insertion" href="https://doi.org/10.1007/s11548-025-03433-x"><img alt="" src="../../paper-scrub-robot.png" loading="lazy"/></a><figcaption>タイトルページ上部を抜粋 · © CARS 2025</figcaption></figure>
+  <div><h3>第3世代の開発と評価</h3><p>器械の先端を自動で挿入する機構と、器械交換時の視線や時間を評価した研究です。</p>
+  <a class="snr-ref-title" href="https://doi.org/10.1007/s11548-025-03433-x" lang="en">Enhancing surgical efficiency with an automated scrub nurse robot: a focus on automatic instrument insertion <span aria-hidden="true">↗</span></a>
+  <p lang="en" class="snr-bib">Yoshimitsu K, Masamune K, Miyawaki F · International Journal of Computer Assisted Radiology and Surgery · 20, 1975–1985 (2025)</p></div>
+</article>
+<article class="snr-ref" id="paper-2">
+  <figure><a class="paper-preview" aria-label="Anticipating the Next Surgical Item in Oral Surgery to Support Scrub Nurses: Deep Learning Using Event History and Contextual Information" href="https://doi.org/10.3390/bioengineering13111335"><img alt="" src="../../paper-nakano.png" loading="lazy"/></a><figcaption>タイトルページ上部を抜粋 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+  <div><h3>次に必要な物品の予測</h3><p>口腔外科の手術で、物品の使用履歴や手術の状況から、次に必要な物品を予測し、器械出し看護師の準備を支援する研究です。</p>
+  <a class="snr-ref-title" href="https://doi.org/10.3390/bioengineering13111335" lang="en">Anticipating the Next Surgical Item in Oral Surgery to Support Scrub Nurses: Deep Learning Using Event History and Contextual Information <span aria-hidden="true">↗</span></a>
+  <p lang="en" class="snr-bib">Nakano T, Yoshimitsu K, et al. · Bioengineering · 13(11), 1335 (2026)</p></div>
+</article>
+  </section>
+  <section class="snr-invite" id="connect">
+    <div><p class="snr-kicker">COLLABORATION</p>
+      <h2><span>手術室での気づきから、</span><span>共同研究へ。</span></h2>
+      <p>器械の受け渡しに手間取るのは、どんな場面でしょうか。看護師や術者の方が感じている小さな違和感から、人とロボットの役割分担を一緒に考えたいと思います。</p>
+    </div>
+    <div><a class="button light" href="https://forms.cloud.microsoft/r/wiZXnQCnqT">共同研究・講演のご相談 <span aria-hidden="true">↗</span></a><small>Microsoft Forms · ログイン不要</small></div>
+  </section>
+  <a class="snr-return" href="../../#research">←　吉光喜太郎の研究テーマ一覧へ</a>
+</main>
+<footer><p>© 2026 Kitaro YOSHIMITSU, Ph.D.</p><p>吉光喜太郎による個人サイトです。東京科学大学の公式サイトではありません。</p><a href="#main">ページ上部へ ↑</a></footer>
+</body></html>
